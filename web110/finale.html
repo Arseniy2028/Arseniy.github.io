@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Studio | WEB 110 Final Project</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* GENERAL STYLES */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #111214;
+            --surface: #1b1d20;
+            --orange: #ff795c;
+            --purple: #a78bfa;
+            --blue: #67c7e8;
+            --white: #f5f5f5;
+            --gray: #a5a6ab;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.2;
+        }
+
+        p {
+            color: var(--gray);
+        }
+
+        /* NAVIGATION */
+
+        .header {
+            width: 100%;
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #303236;
+            background-color: #111214;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--gray);
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--orange);
+        }
+
+        /* HOME PAGE */
+
+        .hero {
+            padding: 110px 8%;
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: radial-gradient(circle at 85% 25%, #432c292c, transparent 35%);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 76px);
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span,
+        .page-intro h1 span {
+            color: var(--orange);
+        }
+
+        .hero-text {
+            max-width: 520px;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 25px;
+            background-color: var(--orange);
+            color: #151515;
+            font-weight: 700;
+            border-radius: 7px;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #ff977f;
+            transform: translateY(-4px);
+        }
+
+        /* CODE CARD */
+
+        .hero-art {
+            width: 420px;
+            max-width: 100%;
+        }
+
+        .code-card {
+            background-color: var(--surface);
+            border: 1px solid #37393e;
+            border-radius: 14px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 70px #00000055;
+        }
+
+        .code-top {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            border-bottom: 1px solid #383a3f;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .code-top span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--orange);
+        }
+
+        .code-top span:nth-child(2) {
+            background-color: #e9c46a;
+        }
+
+        .code-top span:nth-child(3) {
+            background-color: #70c99b;
+        }
+
+        .code-top small {
+            margin-left: auto;
+            color: var(--gray);
+        }
+
+        .code-lines {
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .purple {
+            color: var(--purple);
+        }
+
+        .blue {
+            color: var(--blue);
+        }
+
+        .yellow {
+            color: #e9c46a;
+        }
+
+        .code-decoration {
+            position: absolute;
+            bottom: -30px;
+            right: -10px;
+            font-size: 130px;
+            font-weight: 700;
+            color: #ffffff08;
+        }
+
+        /* INTRODUCTION */
+
+        .section {
+            padding: 80px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .topic-card {
+            display: block;
+            background-color: var(--surface);
+            padding: 30px;
+            border: 1px solid #303236;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .orange {
+            background-color: #ff795c25;
+            color: var(--orange);
+        }
+
+        .purple-bg {
+            background-color: #a78bfa25;
+            color: var(--purple);
+        }
+
+        .blue-bg {
+            background-color: #67c7e825;
+            color: var(--blue);
+        }
+
+        .topic-card h3 {
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .topic-card p {
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .card-link {
+            color: var(--orange);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* SECTION BANNERS */
+
+        .quote-section {
+            margin: 50px 8%;
+            padding: 65px;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #302322, #252035);
+            text-align: center;
+        }
+
+        .quote-section h2 {
+            font-size: clamp(27px, 4vw, 42px);
+            max-width: 750px;
+            margin: 0 auto 20px;
+        }
+
+        .quote-section h2 span {
+            color: var(--orange);
+        }
+
+        .quote-section p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about-section {
+            padding: 75px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-section h2 {
+            font-size: 35px;
+        }
+
+        /* TOPIC PAGES / SECTIONS */
+
+        .page {
+            padding: 80px 8%;
+            scroll-margin-top: 85px;
+            border-top: 1px solid #303236;
+        }
+
+        .page-intro {
+            max-width: 800px;
+            margin-bottom: 65px;
+        }
+
+        .page-intro h1 {
+            font-size: clamp(40px, 6vw, 65px);
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .page-intro p {
+            font-size: 16px;
+            max-width: 700px;
+        }
+
+        .content-section {
+            margin-bottom: 65px;
+        }
+
+        .content-section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-section > p {
+            max-width: 750px;
+            margin-bottom: 25px;
+        }
+
+        /* CODE EXAMPLES */
+
+        .code-example {
+            background-color: #1b1d20;
+            border: 1px solid #37393e;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 25px 0;
+        }
+
+        .code-label {
+            padding: 13px 20px;
+            background-color: #25282d;
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        pre {
+            padding: 25px;
+            overflow-x: auto;
+            color: #e5e5e5;
+            font-size: 14px;
+            line-height: 1.8;
+            font-family: monospace;
+        }
+
+        /* EXAMPLE RESULTS */
+
+        .example-result {
+            background-color: var(--surface);
+            border: 1px solid #303236;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .small-label {
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .coral-heading {
+            color: var(--orange);
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .font-example {
+            font-size: 35px;
+        }
+
+        /* SELECTORS */
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .info-card {
+            background-color: var(--surface);
+            border: 1px solid #303236;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .info-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .info-card code {
+            color: var(--orange);
+            font-size: 12px;
+            word-break: break-word;
+        }
+
+        /* COLOR PALETTE */
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .color-swatch {
+            height: 130px;
+            border-radius: 10px;
+            display: flex;
+            align-items: end;
+            padding: 15px;
+            color: #111;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .swatch-one {
+            background-color: #ff795c;
+        }
+
+        .swatch-two {
+            background-color: #a78bfa;
+        }
+
+        .swatch-three {
+            background-color: #67c7e8;
+        }
+
+        .swatch-four {
+            background-color: #171717;
+            color: white;
+            border: 1px solid #444;
+        }
+
+        /* BOX MODEL */
+
+        .box-model {
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+            overflow: auto;
+        }
+
+        .margin-box {
+            background-color: #e9c46a;
+            color: #222;
+            padding: 30px;
+            text-align: center;
+            min-width: 300px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .border-box {
+            background-color: #ff795c;
+            padding: 25px;
+            margin-top: 10px;
+        }
+
+        .padding-box {
+            background-color: #a78bfa;
+            padding: 25px;
+            margin-top: 10px;
+        }
+
+        .content-box {
+            background-color: #67c7e8;
+            padding: 30px;
+            margin-top: 10px;
+            color: #151515;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* FLEXBOX */
+
+        .flex-demo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .flex-demo div {
+            flex: 1;
+            padding: 35px 10px;
+            text-align: center;
+            background-color: #ff795c;
+            color: #151515;
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        /* GRID */
+
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .grid-demo div {
+            background-color: #a78bfa;
+            color: #151515;
+            padding: 30px;
+            text-align: center;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-demo div:hover {
+            transform: scale(1.05);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        .responsive-example {
+            background-color: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .responsive-window {
+            max-width: 500px;
+            margin: auto;
+            border: 2px solid #51545a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .window-top {
+            display: flex;
+            padding: 12px;
+            gap: 7px;
+            background-color: #303236;
+        }
+
+        .window-top span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--orange);
+        }
+
+        .window-content {
+            display: flex;
+            min-height: 140px;
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .window-sidebar {
+            width: 25%;
+            background-color: var(--purple);
+            border-radius: 5px;
+        }
+
+        .window-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .window-main div {
+            background-color: var(--blue);
+            flex: 1;
+            border-radius: 4px;
+        }
+
+        /* HOVER EFFECTS */
+
+        .hover-button {
+            background-color: var(--purple);
+            color: #151515;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hover-button:hover {
+            background-color: var(--orange);
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px #ff795c44;
+        }
+
+        /* TRANSITIONS */
+
+        .transition-demo {
+            display: flex;
+            gap: 20px;
+        }
+
+        .transition-card {
+            flex: 1;
+            padding: 50px 15px;
+            background-color: #a78bfa;
+            border-radius: 10px;
+            color: #151515;
+            font-size: 25px;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .transition-card:hover {
+            transform: translateY(-12px) rotate(3deg);
+            background-color: var(--orange);
+        }
+
+        /* SHADOWS AND BORDERS */
+
+        .shadow-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .shadow-card,
+        .border-card {
+            padding: 35px;
+            border-radius: 12px;
+            background-color: var(--surface);
+        }
+
+        .shadow-card {
+            box-shadow: 0 15px 35px #00000066;
+        }
+
+        .border-card {
+            border: 2px solid var(--purple);
+        }
+
+        .shadow-icon {
+            font-size: 30px;
+            color: var(--orange);
+        }
+
+        .shadow-card h3,
+        .border-card h3 {
+            margin: 15px 0;
+        }
+
+        /* CSS ANIMATION */
+
+        .animation-area {
+            background-color: var(--surface);
+            padding: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .animation-area p {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .animated-circle {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            background-color: var(--orange);
+            animation: move 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes move {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(300px);
+            }
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 8%;
+            border-top: 1px solid #303236;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        footer p {
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE MEDIA QUERIES */
+
+        @media (max-width: 800px) {
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 70px;
+            }
+
+            .hero-art {
+                width: 100%;
+            }
+
+            .card-grid,
+            .three-column {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .header {
+                padding: 20px 5%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero,
+            .section,
+            .page,
+            .about-section {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            .card-grid,
+            .three-column,
+            .shadow-demo {
+                grid-template-columns: 1fr;
+            }
+
+            .color-palette {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .flex-demo {
+                flex-direction: column;
+            }
+
+            .flex-demo div {
+                width: 100%;
+            }
+
+            .grid-demo {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .transition-demo {
+                flex-direction: column;
+            }
+
+            .quote-section {
+                padding: 35px 20px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+        <a href="#home" class="logo">CSS<span>STUDIO.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#foundations">CSS Basics</a>
+            <a href="#layouts">Layouts</a>
+            <a href="#effects">Effects</a>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">WEB 110 FINAL PROJECT</p>
+
+                <h1>Welcome to the world of <span>CSS.</span></h1>
+
+                <p class="hero-text">
+                    CSS is what makes websites look interesting. It allows us
+                    to add colors, choose fonts, organize content, and create
+                    designs that work on different screen sizes.
+                </p>
+
+                <a href="#foundations" class="button">
+                    Explore CSS →
+                </a>
+
+            </div>
+
+            <div class="hero-art">
+
+                <div class="code-card">
+
+                    <div class="code-top">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <small>style.css</small>
+                    </div>
+
+                    <div class="code-lines">
+                        <p><span class="purple">body</span> {</p>
+                        <p>&nbsp;&nbsp;<span class="blue">background</span>: <span class="yellow">#151515</span>;</p>
+                        <p>&nbsp;&nbsp;<span class="blue">color</span>: <span class="yellow">white</span>;</p>
+                        <p>&nbsp;&nbsp;<span class="blue">font-family</span>: <span class="yellow">sans-serif</span>;</p>
+                        <p>}</p>
+                        <br>
+                        <p><span class="purple">h1</span> {</p>
+                        <p>&nbsp;&nbsp;<span class="blue">color</span>: <span class="yellow">coral</span>;</p>
+                        <p>}</p>
+                    </div>
+
+                    <div class="code-decoration">CSS</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">WHAT YOU WILL LEARN</p>
+
+                <h2>Explore the basics</h2>
+
+                <p>
+                    Learn how different CSS properties help build a website.
+                </p>
+
+            </div>
+
+            <div class="card-grid">
+
+                <a class="topic-card" href="#foundations">
+
+                    <div class="card-icon orange">Aa</div>
+
+                    <h3>CSS Foundations</h3>
+
+                    <p>
+                        Understand selectors, colors, fonts, spacing,
+                        and the box model.
+                    </p>
+
+                    <span class="card-link">Learn more →</span>
+
+                </a>
+
+                <a class="topic-card" href="#layouts">
+
+                    <div class="card-icon purple-bg">▦</div>
+
+                    <h3>Website Layouts</h3>
+
+                    <p>
+                        Explore Flexbox, CSS Grid, and responsive
+                        website design.
+                    </p>
+
+                    <span class="card-link">Learn more →</span>
+
+                </a>
+
+                <a class="topic-card" href="#effects">
+
+                    <div class="card-icon blue-bg">✦</div>
+
+                    <h3>CSS Effects</h3>
+
+                    <p>
+                        Use transitions, hover effects, shadows,
+                        and animations.
+                    </p>
+
+                    <span class="card-link">Learn more →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- QUOTE -->
+
+        <section class="quote-section">
+
+            <p class="eyebrow">WHY CSS MATTERS</p>
+
+            <h2>
+                HTML builds the structure.
+                <span>CSS brings it to life.</span>
+            </h2>
+
+            <p>
+                Even small styling changes can completely transform
+                how a website looks and feels.
+            </p>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section class="about-section">
+
+            <div>
+
+                <p class="eyebrow">ABOUT THIS PROJECT</p>
+
+                <h2>My CSS learning experience</h2>
+
+            </div>
+
+            <p>
+                I created this website to show what I have learned in WEB 110.
+                Throughout this project, I explore how CSS works and how it
+                changes the appearance of HTML pages. I also demonstrate
+                different styling techniques that can be used when building
+                a website.
+            </p>
+
+        </section>
+
+        <!-- CSS FOUNDATIONS -->
+
+        <section class="page" id="foundations">
+
+            <div class="page-intro">
+
+                <p class="eyebrow">01 / THE FUNDAMENTALS</p>
+
+                <h1>Understanding <span>CSS.</span></h1>
+
+                <p>
+                    CSS stands for Cascading Style Sheets. It controls how
+                    HTML elements look on a webpage. With CSS, we can change
+                    colors, fonts, spacing, borders, and much more.
+                </p>
+
+            </div>
+
+            <!-- HOW CSS WORKS -->
+
+            <div class="content-section">
+
+                <h2>How does CSS work?</h2>
+
+                <p>
+                    CSS uses rules to tell the browser how different HTML
+                    elements should look. A CSS rule usually contains a
+                    selector, a property, and a value.
+                </p>
+
+                <div class="code-example">
+
+                    <div class="code-label">EXAMPLE: CSS RULE</div>
+
+                    <pre><code><span class="purple">h1</span> {
+    <span class="blue">color</span>: <span class="yellow">coral</span>;
+    <span class="blue">font-size</span>: <span class="yellow">40px</span>;
+}</code></pre>
+
+                </div>
+
+                <div class="example-result">
+
+                    <p class="small-label">WHAT IT LOOKS LIKE</p>
+
+                    <h2 class="coral-heading">Hello, CSS!</h2>
+
+                    <p>
+                        This heading uses a coral color and a larger font size.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SELECTORS -->
+
+            <div class="content-section">
+
+                <h2>CSS Selectors</h2>
+
+                <p>
+                    Selectors identify which HTML elements we want to style.
+                    Here are three common examples:
+                </p>
+
+                <div class="three-column">
+
+                    <div class="info-card">
+
+                        <h3>Element selector</h3>
+
+                        <p>
+                            Selects all elements with the same HTML tag.
+                        </p>
+
+                        <code>p { color: white; }</code>
+
+                    </div>
+
+                    <div class="info-card">
+
+                        <h3>Class selector</h3>
+
+                        <p>
+                            Selects elements that have a specific class.
+                        </p>
+
+                        <code>.title { color: coral; }</code>
+
+                    </div>
+
+                    <div class="info-card">
+
+                        <h3>ID selector</h3>
+
+                        <p>
+                            Selects the element with a specific ID.
+                        </p>
+
+                        <code>#header { color: blue; }</code>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COLORS AND FONTS -->
+
+            <div class="content-section">
+
+                <h2>Colors and typography</h2>
+
+                <p>
+                    CSS allows us to control the colors and fonts used
+                    on a website. These choices help create a consistent
+                    design.
+                </p>
+
+                <div class="color-palette">
+
+                    <div class="color-swatch swatch-one">
+                        <span>#FF795C</span>
+                    </div>
+
+                    <div class="color-swatch swatch-two">
+                        <span>#A78BFA</span>
+                    </div>
+
+                    <div class="color-swatch swatch-three">
+                        <span>#67C7E8</span>
+                    </div>
+
+                    <div class="color-swatch swatch-four">
+                        <span>#171717</span>
+                    </div>
+
+                </div>
+
+                <div class="example-result">
+
+                    <h2 class="font-example">
+                        Design is in the details.
+                    </h2>
+
+                    <p>
+                        This example demonstrates how font size and
+                        font family affect the appearance of text.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- BOX MODEL -->
+
+            <div class="content-section">
+
+                <h2>The CSS Box Model</h2>
+
+                <p>
+                    Every HTML element can be understood as a box.
+                    The box model includes content, padding, border,
+                    and margin.
+                </p>
+
+                <div class="box-model">
+
+                    <div class="margin-box">
+
+                        MARGIN
+
+                        <div class="border-box">
+
+                            BORDER
+
+                            <div class="padding-box">
+
+                                PADDING
+
+                                <div class="content-box">
+                                    CONTENT
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    Margin creates space outside an element. Padding
+                    creates space between the content and the border.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- WEBSITE LAYOUTS -->
+
+        <section class="page" id="layouts">
+
+            <div class="page-intro">
+
+                <p class="eyebrow">02 / STRUCTURE AND DESIGN</p>
+
+                <h1>Creating website <span>layouts.</span></h1>
+
+                <p>
+                    A good layout makes a website easier to use and
+                    understand. CSS gives us tools such as Flexbox and
+                    Grid to organize content and control where elements
+                    appear.
+                </p>
+
+            </div>
+
+            <!-- FLEXBOX -->
+
+            <div class="content-section">
+
+                <h2>CSS Flexbox</h2>
+
+                <p>
+                    Flexbox is used to arrange elements in a row or column.
+                    It makes it easier to align items and distribute space
+                    between them.
+                </p>
+
+                <div class="code-example">
+
+                    <div class="code-label">FLEXBOX CSS</div>
+
+                    <pre><code><span class="purple">.container</span> {
+    <span class="blue">display</span>: <span class="yellow">flex</span>;
+    <span class="blue">justify-content</span>: <span class="yellow">space-between</span>;
+    <span class="blue">align-items</span>: <span class="yellow">center</span>;
+    <span class="blue">gap</span>: <span class="yellow">15px</span>;
+}</code></pre>
+
+                </div>
+
+                <div class="example-result">
+
+                    <p class="small-label">LIVE FLEXBOX EXAMPLE</p>
+
+                    <div class="flex-demo">
+
+                        <div>BOX 1</div>
+                        <div>BOX 2</div>
+                        <div>BOX 3</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- GRID -->
+
+            <div class="content-section">
+
+                <h2>CSS Grid</h2>
+
+                <p>
+                    CSS Grid is a layout system that lets us organize
+                    content into rows and columns. It is especially
+                    useful for creating image galleries, card layouts,
+                    and larger page structures.
+                </p>
+
+                <div class="code-example">
+
+                    <div class="code-label">CSS GRID CODE</div>
+
+                    <pre><code><span class="purple">.grid-container</span> {
+    <span class="blue">display</span>: <span class="yellow">grid</span>;
+    <span class="blue">grid-template-columns</span>: <span class="yellow">repeat(3, 1fr)</span>;
+    <span class="blue">gap</span>: <span class="yellow">15px</span>;
+}</code></pre>
+
+                </div>
+
+                <div class="example-result">
+
+                    <p class="small-label">LIVE GRID EXAMPLE</p>
+
+                    <div class="grid-demo">
+
+                        <div>01</div>
+                        <div>02</div>
+                        <div>03</div>
+                        <div>04</div>
+                        <div>05</div>
+                        <div>06</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESPONSIVE DESIGN -->
+
+            <div class="content-section">
+
+                <h2>Responsive design</h2>
+
+                <p>
+                    Responsive design helps a website adjust to different
+                    screen sizes, including desktop computers, tablets,
+                    and phones. We can use media queries to change styles
+                    depending on the screen width.
+                </p>
+
+                <div class="code-example">
+
+                    <div class="code-label">MEDIA QUERY</div>
+
+                    <pre><code><span class="purple">@media</span> (<span class="blue">max-width</span>: <span class="yellow">600px</span>) {
+    <span class="purple">.grid-demo</span> {
+        <span class="blue">grid-template-columns</span>: <span class="yellow">1fr</span>;
+    }
+}</code></pre>
+
+                </div>
+
+                <div class="responsive-example">
+
+                    <div class="responsive-window">
+
+                        <div class="window-top">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="window-content">
+
+                            <div class="window-sidebar"></div>
+
+                            <div class="window-main">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    CSS media queries help websites adapt to different
+                    devices and screen sizes.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CSS EFFECTS -->
+
+        <section class="page" id="effects">
+
+            <div class="page-intro">
+
+                <p class="eyebrow">03 / ADDING PERSONALITY</p>
+
+                <h1>Bringing websites <span>to life.</span></h1>
+
+                <p>
+                    CSS can do more than change colors and organize content.
+                    It can also create interactive effects that make a
+                    website more interesting for visitors.
+                </p>
+
+            </div>
+
+            <!-- HOVER EFFECTS -->
+
+            <div class="content-section">
+
+                <h2>Hover effects</h2>
+
+                <p>
+                    A hover effect happens when a visitor moves their
+                    mouse over an element. CSS can change its color,
+                    size, or position.
+                </p>
+
+                <div class="example-result">
+
+                    <p class="small-label">
+                        MOVE YOUR MOUSE OVER THE BUTTON
+                    </p>
+
+                    <button class="hover-button">
+                        Hover over me!
+                    </button>
+
+                </div>
+
+                <div class="code-example">
+
+                    <div class="code-label">HOVER CSS</div>
+
+                    <pre><code><span class="purple">button:hover</span> {
+    <span class="blue">background-color</span>: <span class="yellow">coral</span>;
+    <span class="blue">transform</span>: <span class="yellow">scale(1.1)</span>;
+}</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- TRANSITIONS -->
+
+            <div class="content-section">
+
+                <h2>CSS Transitions</h2>
+
+                <p>
+                    Transitions make changes happen gradually instead
+                    of instantly. They are often used with hover effects
+                    to make interactions look smoother.
+                </p>
+
+                <div class="example-result">
+
+                    <p class="small-label">
+                        TRY HOVERING OVER THE CARDS
+                    </p>
+
+                    <div class="transition-demo">
+
+                        <div class="transition-card">01</div>
+                        <div class="transition-card">02</div>
+                        <div class="transition-card">03</div>
+
+                    </div>
+
+                </div>
+
+                <div class="code-example">
+
+                    <div class="code-label">TRANSITION CSS</div>
+
+                    <pre><code><span class="purple">.card</span> {
+    <span class="blue">transition</span>: <span class="yellow">all 0.3s ease</span>;
+}
+
+<span class="purple">.card:hover</span> {
+    <span class="blue">transform</span>: <span class="yellow">translateY(-8px)</span>;
+}</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- SHADOWS AND BORDERS -->
+
+            <div class="content-section">
+
+                <h2>Shadows and borders</h2>
+
+                <p>
+                    Shadows add depth to elements, while borders help
+                    separate content and make sections easier to recognize.
+                </p>
+
+                <div class="shadow-demo">
+
+                    <div class="shadow-card">
+
+                        <span class="shadow-icon">✦</span>
+
+                        <h3>Creative Design</h3>
+
+                        <p>
+                            Small details can make a big difference
+                            in web design.
+                        </p>
+
+                    </div>
+
+                    <div class="border-card">
+
+                        <span class="shadow-icon">◈</span>
+
+                        <h3>Clean Layout</h3>
+
+                        <p>
+                            Borders help organize information on the page.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ANIMATIONS -->
+
+            <div class="content-section">
+
+                <h2>CSS Animations</h2>
+
+                <p>
+                    Animations allow elements to change over time.
+                    The example below uses a simple keyframe animation.
+                </p>
+
+                <div class="animation-area">
+
+                    <div class="animated-circle"></div>
+
+                    <p>CSS animation in action</p>
+
+                </div>
+
+                <div class="code-example">
+
+                    <div class="code-label">KEYFRAME ANIMATION</div>
+
+                    <pre><code><span class="purple">@keyframes</span> move {
+    <span class="blue">0%</span> {
+        <span class="blue">transform</span>: <span class="yellow">translateX(0)</span>;
+    }
+
+    <span class="blue">100%</span> {
+        <span class="blue">transform</span>: <span class="yellow">translateX(200px)</span>;
+    }
+}</code></pre>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL MESSAGE -->
+
+        <section class="quote-section">
+
+            <p class="eyebrow">FINAL THOUGHT</p>
+
+            <h2>
+                Good design is not just about how a website looks.
+                It is also about how it works.
+            </h2>
+
+            <p>
+                CSS gives us the freedom to turn a simple HTML page
+                into something creative and interactive.
+            </p>
+
+            <a href="#home" class="button">Back to Home ↑</a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="#home" class="logo">CSS<span>STUDIO.</span></a>
+
+        <p>WEB 110 Final Project</p>
+
+        <p>Learning CSS one style at a time.</p>
+
+    </footer>
+
+</body>
+</html>
